@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Worshippers Evangelical Assembly International</title>
+<meta name="description" content="Sunday and Wednesday services, devotionals, Sunday School, digital store, membership and giving for True Worshippers Evangelical Assembly International.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<style>
+  :root {
+    --ink: #1d3430; --parchment: #f5efe3; --paper: #fffdf8;
+    --saffron: #b8741f; --clay: #8f4a2e; --muted: #5d6b67; --line: #d9d0bd;
+    --serif: 'Fraunces', Georgia, serif; --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--parchment); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+  a { color: var(--clay); }
+  :focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+  header.site { border-bottom: 1px solid var(--line); padding: 1rem 0; background: var(--paper); position: sticky; top: 0; z-index: 5; }
+  header.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  header.site nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+  header.site nav a:hover, header.site nav a[aria-current="page"] { text-decoration: underline; }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0.4rem 0 1rem; }
+  h2 { font-size: 1.8rem; margin: 0 0 0.6rem; }
+  h3 { font-size: 1.3rem; margin: 1.5rem 0 0.5rem; }
+  section.page { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+  section.page:last-of-type { border-bottom: none; }
+  .eyebrow { font-size: 0.85rem; color: var(--clay); font-weight: 600; letter-spacing: 0.04em; }
+  .lede { font-size: 1.15rem; max-width: 60ch; color: var(--muted); }
+  .quote { font-family: var(--serif); font-style: italic; border-left: 3px solid var(--saffron); padding-left: 1rem; max-width: 50ch; margin: 1.5rem 0 2rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.5rem; }
+  .card { background: var(--paper); border: 1px solid var(--line); padding: 1.25rem; }
+  .card strong { font-family: var(--serif); font-size: 1.25rem; display: block; margin-bottom: 0.3rem; }
+  .card p { margin: 0; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); padding: 0.75rem 1.25rem; text-decoration: none; border: none; font: inherit; cursor: pointer; }
+  .btn:hover { background: var(--clay); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.small { padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+  .row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  form.stack { display: grid; gap: 0.9rem; max-width: 420px; margin-top: 1.25rem; }
+  form.stack label { display: grid; gap: 0.3rem; font-size: 0.95rem; }
+  input, select { font: inherit; padding: 0.65rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+  .notice { padding: 0.9rem 1rem; background: var(--paper); border-left: 3px solid var(--saffron); margin-top: 1rem; max-width: 60ch; }
+  .notice.error { border-left-color: var(--clay); }
+  table { width: 100%; border-collapse: collapse; background: var(--paper); margin-top: 1rem; }
+  th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
+  .doc { max-width: 70ch; }
+  .doc p, .doc li { font-size: 1.02rem; }
+  .doc blockquote { font-family: var(--serif); font-style: italic; border-left: 3px solid var(--saffron); margin: 1rem 0; padding-left: 1rem; }
+  .verse { font-family: var(--serif); background: var(--paper); border: 1px solid var(--line); padding: 1rem 1.25rem; margin: 0.5rem 0 1rem; }
+  .verse b { font-family: var(--sans); font-size: 0.85rem; color: var(--clay); display: block; margin-bottom: 0.3rem; }
+  .video { position: relative; padding-top: 56.25%; margin-top: 1.5rem; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  footer.site { padding: 2rem 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#/" class="brand">TWEA International</a>
+    <nav aria-label="Main">
+      <a href="#/services" data-route="services">Services</a>
+      <a href="#/devotionals" data-route="devotionals">Devotionals</a>
+      <a href="#/sunday-school" data-route="sunday-school">Sunday School</a>
+      <a href="#/store" data-route="store">Store</a>
+      <a href="#/giving" data-route="giving">Giving</a>
+      <a href="#/join" data-route="join">Join</a>
+      <a href="#/login" data-route="login">Member login</a>
+      <a href="#/admin" data-route="admin">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site">
+  <div class="wrap">
+    © 2026 True Worshippers Evangelical Assembly International<br>
+    Apostle Daniel Adebowale &amp; Rev Mrs Deborah Adebowale
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   CONFIGURATION: replace these values before going live.
+   The Supabase anon key and Flutterwave public key are safe in a browser.
+   Never put the Supabase service role key or Flutterwave secret key here.
+   ========================================================== */
+const CONFIG = {
+  SUPABASE_URL: 'https://YOUR-PROJECT.supabase.co',
+  SUPABASE_ANON_KEY: 'your-anon-key',
+  FLW_PUBLIC_KEY: 'FLWPUBK-your-public-key',
+  FLW_DONATE_URL: 'https://flutterwave.com/donate/l6hwq0gpjibb',
+  WHATSAPP: 'https://wa.me/2349075614558',
+  WHATSAPP_2: 'https://wa.me/2348103256020',
+  YOUTUBE: 'https://www.youtube.com/@Tweaonlinefamily',
+  YOUTUBE_VIDEO_ID: 'mIuJFIXkT2Y',
+  TELEGRAM: 'https://t.me/tweaministriesofficial'
+};
+
+const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+const app = document.getElementById('app');
+const pages = {};
+
+/* ---------- helpers ---------- */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'text') node.textContent = v;
+    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+const P = (text, attrs = {}) => el('p', { text, ...attrs });
+const H2 = (text) => el('h2', { text });
+const H3 = (text) => el('h3', { text });
+const notice = (text, isError = false) => el('p', { class: 'notice' + (isError ? ' error' : ''), role: 'status', text });
+const linkBtn = (text, href, cls = '') => el('a', { href, class: 'btn ' + cls, text, target: href.startsWith('#') ? '_self' : '_blank', rel: 'noopener' });
+
+function verse(ref, text) {
+  return el('div', { class: 'verse' }, el('b', { text: ref }), document.createTextNode(text));
+}
+
+function setActiveNav(route) {
+  document.querySelectorAll('nav a[data-route]').forEach(a => {
+    a.toggleAttribute('aria-current', a.dataset.route === route);
+  });
+}
+
+/* ---------- home ---------- */
+pages.home = () => el('div', {},
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('p', { class: 'lede', text: 'You are welcome here.' }),
+    el('h1', { text: 'True Worshippers Evangelical Assembly International' }),
+    el('p', { class: 'quote', text: '“True worshippers shall worship the Father in spirit and in truth.” John 4:23' }),
+    el('div', { class: 'row' },
+      linkBtn('Service times', '#/services'),
+      linkBtn('Chat on WhatsApp', CONFIG.WHATSAPP, 'secondary'),
+      linkBtn('Subscribe on YouTube', CONFIG.YOUTUBE, 'secondary'),
+      linkBtn('Explore digital store', '#/store', 'secondary'))
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'OUR LEADERSHIP' }),
+    H2('Led by a heart for worship'),
+    P('True Worshippers Evangelical Assembly International is a place for people who want to know God and worship Him sincerely. The assembly is led by its founders and senior pastors.', { class: 'lede' }),
+    el('div', { class: 'grid' },
+      el('div', { class: 'card' }, el('strong', { text: 'Apostle Daniel Adebowale' }), P('Founder & Senior Pastor')),
+      el('div', { class: 'card' }, el('strong', { text: 'Rev Mrs Deborah Adebowale' }), P('Founder & Senior Pastor')))
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'WHAT WE STAND FOR' }),
+    H2('Mission & Vision'),
+    el('div', { class: 'grid' },
+      el('div', { class: 'card' }, el('strong', { text: 'Our Mission' }),
+        P('To raise true worshippers who worship the Father in spirit and in truth, to preach the gospel of Jesus Christ, and to disciple believers to live out their faith daily.')),
+      el('div', { class: 'card' }, el('strong', { text: 'Our Vision' }),
+        P('To see believers in every nation living in genuine worship, walking in love, and carrying the message of Christ to their families, communities and the world.')))
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'JOIN US' }),
+    H2('Service times'),
+    el('div', { class: 'grid' },
+      el('div', { class: 'card' }, el('strong', { text: 'Sunday, 8:00 to 10:00 AM' }), P('Begins with Sunday School, followed by the main worship service.')),
+      el('div', { class: 'card' }, el('strong', { text: 'Wednesday, 5:00 to 6:00 PM' }), P('Midweek service for prayer, the Word and fellowship.')))
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'WORSHIP WITH US ONLINE' }),
+    H2('Watch TWEA Online TV'),
+    P('Join us for live worship, sermons, prayer and special services on our YouTube channel.', { class: 'lede' }),
+    el('div', { class: 'video' }, el('iframe', {
+      src: 'https://www.youtube.com/embed/' + CONFIG.YOUTUBE_VIDEO_ID,
+      title: 'TWEA Online TV', allowfullscreen: '', loading: 'lazy'
+    })),
+    el('p', { style: 'margin-top:1rem' }, P('No live service is detected right now. Watch the latest recording on YouTube.'),
+      linkBtn('Subscribe to our channel', CONFIG.YOUTUBE, 'secondary'))
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'SEQUENCES OF GOD DAILY DEVOTIONALS' }),
+    H2('Today’s devotional'),
+    P('Sunday, 27 December 2026'),
+    H3('CROSSING OVER WITH FAITH'),
+    P('“As one season closes, God’s presence gives courage for the next faithful step.”', { class: 'quote' }),
+    linkBtn('Read the devotional', '#/devotionals')
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'PARTNER WITH US' }),
+    H2('Give to church needs'),
+    P('Your giving helps support the work of the ministry and the needs of the church. Thank you for your generosity and for sowing into the Kingdom.', { class: 'lede' }),
+    el('div', { class: 'row' },
+      linkBtn('Give securely online', CONFIG.FLW_DONATE_URL),
+      linkBtn('Member giving & history', '#/giving', 'secondary')),
+    P('You will be taken to a secure Flutterwave page to complete your donation.', { style: 'font-size:0.9rem' })
+  )),
+  el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('div', { class: 'eyebrow', text: 'STAY CONNECTED' }),
+    H2('Connect with us'),
+    P('Message us, ask a question, or join our community online.', { class: 'lede' }),
+    el('div', { class: 'row' },
+      linkBtn('Telegram: join our channel', CONFIG.TELEGRAM, 'secondary'),
+      linkBtn('WhatsApp: 09075614558', CONFIG.WHATSAPP, 'secondary'),
+      linkBtn('WhatsApp: 08103256020', CONFIG.WHATSAPP_2, 'secondary'),
+      linkBtn('Call: 09075614558', 'tel:09075614558', 'secondary')),
+    P('Send a prayer request on WhatsApp.', { style: 'margin-top:1rem' }),
+    linkBtn('Send prayer request', CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Good day Pastor, I would like to send a prayer request: '))
+  ))
+);
+
+/* ---------- services ---------- */
+pages.services = () => el('section', { class: 'page' }, el('div', { class: 'wrap' },
+  el('h1', { text: 'Service times' }),
+  P('Join us in person or online.', { class: 'lede' }),
+  el('div', { class: 'grid' },
+    el('div', { class: 'card' }, el('strong', { text: 'Sunday, 8:00 to 10:00 AM' }), P('Begins with Sunday School, followed by the main worship service.')),
+    el('div', { class: 'card' }, el('strong', { text: 'Wednesday, 5:00 to 6:00 PM' }), P('Midweek service for prayer, the Word and fellowship.'))),
+  el('p', { style: 'margin-top:2rem' }, linkBtn('Watch on YouTube', CONFIG.YOUTUBE, 'secondary'))
+));
+
+/* ---------- devotionals (today's entry, from the live site) ---------- */
+pages.devotionals = () => el('section', { class: 'page' }, el('div', { class: 'wrap doc' },
+  el('div', { class: 'eyebrow', text: 'SEQUENCES OF GOD DAILY DEVOTIONALS' }),
+  el('h1', { text: 'CROSSING OVER WITH FAITH' }),
+  P('Sunday, 27 December 2026', { class: 'lede' }),
+  verse('Bible Text: Deuteronomy 31:8', 'It is the LORD who goes before you. He will be with you; he will not leave you or forsake you.'),
+  verse('Memory Verse: Joshua 1:9', 'Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you go.'),
+  el('blockquote', {}, P('As one season closes, God’s presence gives courage for the next faithful step.')),
+  H3('Devotional Message'),
+  P('Crossing from one season into another can bring excitement and uncertainty. You may be thinking about the year ahead, unfinished plans or changes that must be made. Israel faced a major transition when Moses prepared the people to enter the promised land. God reminded them that He would go before them. Their confidence was to rest in His presence, not in the absence of challenges.'),
+  P('Deuteronomy 31:8 offers courage for moments of transition. God’s presence does not remove the need for preparation, discipline or wise leadership. It assures us that we do not walk alone. As you approach a new season, remember the lessons of the past and make decisions guided by Scripture rather than panic or pressure.'),
+  P('Review the year honestly. Give thanks for growth, learn from mistakes and identify responsibilities that must be completed. Set realistic goals, seek wise counsel and prepare spiritually. Do not carry unnecessary fear into tomorrow. Let God’s presence strengthen you to move forward with faith and humility.'),
+  H3('Prophetic Prayer Points'),
+  el('ol', {},
+    ...['Father, thank You for bringing me through the seasons behind me.',
+        'Go before me and guide my steps into the days ahead.',
+        'Give me courage to face changes with faith and wisdom.',
+        'Help me learn from the past without living in regret.',
+        'Show me which responsibilities need completion.',
+        'Protect my family and guide our decisions.',
+        'Provide wise counsel and supportive relationships.',
+        'Keep me faithful wherever You lead.'].map(t => el('li', { text: t }))),
+  H3('Daily Declaration'),
+  P('The Lord goes before me and remains with me. I will not be ruled by fear. I will move forward with faith, preparation and obedience. Amen.'),
+  H3('Reflection'),
+  P('What lesson from this year should guide the way I enter the next season?'),
+  H3('Action Point'),
+  P('Write down three lessons from the year and one wise step you will take in the season ahead.'),
+  P('Move forward with courage. God is with you in every season.', { style: 'font-family:var(--serif);font-size:1.2rem' }),
+  P('Past devotionals will be added to this page. Visit the Sequences of God devotional archive on the live site for earlier days.', { style: 'font-size:0.9rem;color:var(--muted)' })
+));
+
+/* ---------- Sunday School (adult lesson, 13 December 2026, from the live site) ---------- */
+pages['sunday-school'] = () => el('section', { class: 'page' }, el('div', { class: 'wrap doc' },
+  el('div', { class: 'eyebrow', text: 'ADULT SUNDAY SCHOOL' }),
+  el('h1', { text: 'Whose Son Are You?' }),
+  P('Sunday, 13 December 2026', { class: 'lede' }),
+  P('Discovering our spiritual identity and allowing our lives to reflect our heavenly Father.'),
+  P('Scripture: John 8:39–44; Galatians 3:26–29; Romans 8:12–17', { style: 'font-size:0.9rem;color:var(--muted)' }),
+  H3('Memory Verse: John 1:12 (KJV)'),
+  verse('John 1:12', '“But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name.”'),
+  H3('Bible Reading 1: John 8:39–44 (KJV)'),
+  el('ol', {},
+    ...['They answered and said unto him, Abraham is our father. Jesus saith unto them, If ye were Abraham\'s children, ye would do the works of Abraham.',
+        'But now ye seek to kill me, a man that hath told you the truth, which I have heard of God: this did not Abraham.',
+        'Ye do the deeds of your father. Then said they to him, We be not born of fornication; we have one Father, even God.',
+        'Jesus said unto them, If God were your Father, ye would love me: for I proceeded forth and came from God; neither came I of myself, but he sent me.',
+        'Why do ye not understand my speech? even because ye cannot hear my word.',
+        'Ye are of your father the devil, and the lusts of your father ye will do. He was a murderer from the beginning, and abode not in the truth, because there is no truth in him. When he speaketh a lie, he speaketh of his own: for he is a liar, and the father of it.'
+    ].map(t => el('li', { text: t }))),
+  H3('Bible Reading 2: Galatians 3:26–29 (KJV)'),
+  el('ol', {},
+    ...['For ye are all the children of God by faith in Christ Jesus.',
+        'For as many of you as have been baptized into Christ have put on Christ.',
+        'There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus.',
+        'And if ye be Christ\'s, then are ye Abraham\'s seed, and heirs according to the promise.'
+    ].map(t => el('li', { text: t }))),
+  H2('Introduction'),
+  P('Every person has a family identity, but there is also a spiritual identity. The question, “Whose son are you?” goes beyond the name of your earthly father. It challenges us to examine who rules our hearts, whose values we follow and whose character our lives reveal.'),
+  P('In John 8, some people claimed Abraham as their father. Jesus explained that their actions did not reflect Abraham’s faith. Their claim was contradicted by their rejection of the truth and their desire to oppose Him. Jesus was teaching that spiritual relationship is not proved by a religious claim or family background alone; it is shown by faith, love for the truth and a life that responds to God.'),
+  P('This passage must be understood in its context. Jesus was confronting the conduct and unbelief of the people speaking with Him; it is not a statement against an ethnic group. The good news is that through faith in Jesus Christ, people from every background can become members of God’s family. Our lives should then reflect the Father to whom we belong.'),
+  H2('Lesson Objectives'),
+  el('ul', {}, ...['Explain what it means to become a child of God through faith in Jesus Christ.',
+    'Understand why religious background alone does not establish spiritual sonship.',
+    'Identify the character and conduct that should be evident in God’s children.',
+    'Apply the truth of our identity in Christ to daily living.'].map(t => el('li', { text: t }))),
+  H2('Outline 1: We Become God’s Children Through Faith in Jesus Christ'),
+  P('Bible references: John 1:12–13; Galatians 3:26–29; Romans 8:14–17; Ephesians 2:8–10.', { style: 'font-size:0.9rem;color:var(--muted)' }),
+  P('Being a child of God is a gift of grace received through faith in Jesus Christ. It is not something we inherit automatically from our parents, earn through good works or obtain simply by attending church. God welcomes those who receive Christ and trust in His name.'),
+  el('ol', {}, ...[
+    'Receive Jesus Christ. John 1:12 teaches that those who receive Christ and believe in His name are given the right to become God’s children. Spiritual sonship begins with a personal response to Jesus.',
+    'Be born of God. John 1:13 explains that this new birth is from God. It is a spiritual work of grace, not merely a human family connection or personal achievement.',
+    'Live by faith in Christ. Galatians 3:26 says that we are children of God by faith in Christ Jesus. Our confidence rests in Him, not in our background, status or accomplishments.',
+    'Receive the Spirit of adoption. Romans 8:15–16 teaches that believers receive the Spirit of adoption, by whom we cry, “Abba, Father.” God’s Spirit assures us that we belong to Him.'
+  ].map(t => el('li', { text: t }))),
+  P('Key lesson: Your church background and family name cannot replace a personal relationship with Jesus Christ.', { style: 'font-weight:600' }),
+  H2('Outline 2: The Children of God Reflect Their Father’s Character'),
+  P('Bible references: John 8:39–44; 1 John 3:7–10; Ephesians 5:1–2; Romans 8:14.', { style: 'font-size:0.9rem;color:var(--muted)' }),
+  P('A person’s actions reveal the values guiding that person’s life. Jesus challenged His listeners because their behaviour did not agree with the spiritual identity they claimed. God’s children are not perfect people who never make mistakes, but they are people who trust God, respond to His correction and allow His Spirit to shape their character.'),
+  el('ol', {}, ...[
+    'They love God and love others. Jesus said that those who truly love the Father would also love Him. God’s children must reject hatred and practise sincere love (1 John 4:7–8).',
+    'They love truth and reject falsehood. God is truthful. His children should be honest in speech, business, relationships and private conduct (Ephesians 4:25).',
+    'They practise righteousness. A life that belongs to God should increasingly show what is right. When believers fall, they repent and return to God rather than making peace with sin (1 John 3:7).',
+    'They follow the leading of the Holy Spirit. Romans 8:14 teaches that those led by the Spirit of God are the sons of God. We must allow the Holy Spirit to guide our decisions and behaviour.',
+    'They imitate the Father’s love. Ephesians 5:1–2 calls believers to imitate God and walk in love, following the example of Christ.'
+  ].map(t => el('li', { text: t }))),
+  P('Key lesson: The life of a child of God should increasingly display the love, truth, holiness and mercy of the heavenly Father.', { style: 'font-weight:600' }),
+  H2('Practical Ways to Show That We Belong to God'),
+  el('ul', {}, ...[
+    'Speak truthfully, even when lying appears more convenient.',
+    'Show love and respect to people, including those who disagree with you.',
+    'Forgive others and refuse to allow bitterness to control your heart.',
+    'Obey God’s Word at home, at work, in school and in church.',
+    'Reject sinful habits and seek God’s help when you are struggling.',
+    'Allow the Holy Spirit to guide your choices and relationships.'
+  ].map(t => el('li', { text: t }))),
+  H2('Discussion Questions'),
+  el('ol', {}, ...[
+    'What does it mean to become a child of God?',
+    'Why was it not enough for the people in John 8 to claim Abraham as their father?',
+    'Can a person come from a Christian family and still need a personal relationship with Jesus? Explain.',
+    'What evidence should be seen in the life of someone who belongs to God?',
+    'How does the Holy Spirit help believers live as God’s children?',
+    'Which area of your conduct needs to reflect your heavenly Father more clearly?'
+  ].map(t => el('li', { text: t }))),
+  H2('Lessons to Learn'),
+  el('ul', {}, ...[
+    'Spiritual sonship is received through faith in Jesus Christ.',
+    'Religious activities and family background cannot replace a personal relationship with God.',
+    'Our conduct should agree with the Christian identity we profess.',
+    'God’s children are called to love truth, practise righteousness and walk in love.',
+    'The Holy Spirit helps believers live in obedience to God.',
+    'Anyone who comes to Christ in faith can be welcomed into God’s family.'
+  ].map(t => el('li', { text: t }))),
+  H2('Conclusion'),
+  P('“Whose son are you?” is a question that invites every believer to examine both identity and conduct. Do not depend only on your family name, church attendance or religious position. Receive Jesus Christ personally, trust in Him and allow the Holy Spirit to transform your life. If you belong to God, let your character increasingly reflect His love, truth and righteousness. May our lives make it clear that we are children of our heavenly Father.'),
+  H2('Weekly Assignment'),
+  el('ol', {}, ...[
+    'Read John 8:39–44, John 1:12–13 and Romans 8:12–17.',
+    'Write five characteristics that should be seen in the life of a child of God.',
+    'Identify one area of your life where your actions need to agree more closely with God’s Word.',
+    'Write a short prayer asking the Holy Spirit to help you reflect the character of your heavenly Father.'
+  ].map(t => el('li', { text: t }))),
+  H2('Closing Prayer'),
+  P('Heavenly Father, thank You for making a way for us to become Your children through Jesus Christ. Help us to know You personally and not depend on religious appearance or family background. Fill us with Your Holy Spirit. Teach us to walk in love, truth, holiness and obedience. Let our lives reflect Your character wherever we go. In Jesus’ name, Amen.'),
+  H2('Weekly Declaration'),
+  P('Through faith in Jesus Christ, I belong to the family of God. I receive grace to walk in truth, love, righteousness and obedience. My words and actions will reflect my heavenly Father. I will follow the leading of the Holy Spirit and live as a faithful child of God, in Jesus’ name. Amen.'),
+  P('True Worshippers Evangelical Assembly International', { style: 'font-family:var(--serif);font-style:italic' })
+));
+
+/* ---------- digital store ---------- */
+pages.store = () => el('section', { class: 'page' }, el('div', { class: 'wrap' },
+  el('div', { class: 'eyebrow', text: 'TWEA DIGITAL STORE' }),
+  el('h1', { text: 'Grow deeper. Walk closer.' }),
+  P('Faith-building digital resources created to help you grow in the Word, prayer and your daily walk with Jesus Christ.', { class: 'lede' }),
+  el('div', { class: 'card', style: 'margin-top:2rem;max-width:620px' },
+    el('div', { class: 'eyebrow', text: 'FEATURED DIGITAL PUBLICATION · PREPARING FOR RELEASE' }),
+    el('strong', { text: '30 Days of Divine Encounter' }),
+    P('A devotional journey designed to draw your heart closer to God and strengthen your daily fellowship with Him.'),
+    el('ul', { style: 'margin-top:1rem' }, ...[
+      '30 days of Scripture-centred devotional readings',
+      'Practical lessons for daily Christian living',
+      'Reflection questions for personal or group study',
+      'Prayer points and faith declarations each day'
+    ].map(t => el('li', { text: t }))),
+    P('Planned launch price: ₦2,500', { style: 'font-weight:600;margin-top:1rem' }),
+    P('Read on your phone, tablet or computer. Secure online payment and instant PDF delivery will be enabled when the eBook is ready. Digital product only. No printed book will be shipped.', { style: 'font-size:0.92rem' }),
+    el('div', { style: 'margin-top:1rem' }, linkBtn('Notify me when it launches', CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hello, please notify me when the 30 Days of Divine Encounter devotional eBook is available.')))
+  ),
+  el('p', { style: 'margin-top:2rem', class: 'lede' }, 'Every resource in this store is intended to encourage spiritual growth and point readers to Jesus Christ.')
+));
+
+/* ---------- giving ---------- */
+pages.giving = () => {
+  const msg = el('div');
+  const form = el('form', { class: 'stack' },
+    el('label', {}, 'Full name', el('input', { name: 'name', required: '' })),
+    el('label', {}, 'Email', el('input', { name: 'email', type: 'email', required: '' })),
+    el('label', {}, 'Amount (NGN)', el('input', { name: 'amount', type: 'number', min: '100', step: '1', required: '' })),
+    el('label', {}, 'Purpose',
+      el('select', { name: 'purpose' },
+        el('option', { text: 'General giving' }), el('option', { text: 'Tithe' }),
+        el('option', { text: 'Offering' }), el('option', { text: 'Church project' }))),
+    el('button', { class: 'btn', type: 'submit', text: 'Continue to secure payment' })
+  );
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const amount = Number(f.get('amount'));
+    if (!(amount >= 100)) { msg.replaceChildren(notice('Enter an amount of at least 100 Naira.', true)); return; }
+    FlutterwaveCheckout({
+      public_key: CONFIG.FLW_PUBLIC_KEY,
+      tx_ref: 'twea-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      amount, currency: 'NGN', payment_options: 'card,banktransfer,ussd',
+      customer: { email: f.get('email'), name: f.get('name') },
+      customizations: { title: 'TWEA International', description: f.get('purpose') },
+      callback: resp => msg.replaceChildren(notice(resp.status === 'successful'
+        ? 'Thank you for your gift. A receipt will come from Flutterwave by email.'
+        : 'Your payment was not completed. You can try again.', resp.status !== 'successful')),
+      onclose: () => {}
+    });
+  });
+
+  return el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('h1', { text: 'Give' }),
+    P('Your giving helps support the work of the ministry and the needs of the church. Thank you for your generosity and for sowing into the Kingdom.', { class: 'lede' }),
+    el('div', { class: 'row' }, linkBtn('Give on the church’s Flutterwave page', CONFIG.FLW_DONATE_URL)),
+    el('h2', { style: 'margin-top:2.5rem', text: 'Or give here' }),
+    form, msg,
+    el('h2', { style: 'margin-top:2.5rem', text: 'Member giving & history' }),
+    P('Giving history and receipts are available after you sign in.'),
+    linkBtn('Member login / register', '#/login', 'secondary')
+  ));
+};
+
+/* ---------- membership ---------- */
+pages.join = () => {
+  const msg = el('div');
+  const form = el('form', { class: 'stack' },
+    el('label', {}, 'Full name', el('input', { name: 'full_name', required: '' })),
+    el('label', {}, 'Phone', el('input', { name: 'phone', type: 'tel' })),
+    el('label', {}, 'Email', el('input', { name: 'email', type: 'email', required: '', autocomplete: 'email' })),
+    el('label', {}, 'Password (at least 8 characters)', el('input', { name: 'password', type: 'password', minlength: '8', required: '', autocomplete: 'new-password' })),
+    el('button', { class: 'btn', type: 'submit', text: 'Submit registration' })
+  );
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); btn.disabled = true;
+    const f = new FormData(form);
+    const { error } = await sb.auth.signUp({
+      email: f.get('email'), password: f.get('password'),
+      options: { data: { full_name: f.get('full_name'), phone: f.get('phone') } }
+    });
+    btn.disabled = false;
+    msg.replaceChildren(error
+      ? notice(error.message, true)
+      : notice('Registration received. Check your email to confirm. An admin will approve your membership.'));
+    if (!error) form.reset();
+  });
+
+  return el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('h1', { text: 'Become a member' }),
+    P('Membership is approved by church administration.', { class: 'lede' }),
+    form, msg));
+};
+
+pages.login = () => {
+  const msg = el('div');
+  const form = el('form', { class: 'stack' },
+    el('label', {}, 'Email', el('input', { name: 'email', type: 'email', required: '', autocomplete: 'email' })),
+    el('label', {}, 'Password', el('input', { name: 'password', type: 'password', required: '', autocomplete: 'current-password' })),
+    el('button', { class: 'btn', type: 'submit', text: 'Sign in' })
+  );
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const { data, error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
+    if (error) { msg.replaceChildren(notice(error.message, true)); return; }
+    const { data: profile } = await sb.from('profiles').select('status').eq('id', data.user.id).single();
+    msg.replaceChildren(notice(profile?.status === 'approved'
+      ? 'Signed in. Welcome back.'
+      : 'Signed in, but your membership is not approved yet.'));
+  });
+
+  return el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('h1', { text: 'Member login' }), form, msg));
+};
+
+/* ---------- admin ---------- */
+pages.admin = () => {
+  const body = el('div');
+  const wrap = el('section', { class: 'page' }, el('div', { class: 'wrap' },
+    el('h1', { text: 'Church administration' }), body));
+
+  async function loadMembers() {
+    const { data, error } = await sb.from('profiles')
+      .select('id, full_name, phone, status, role, created_at')
+      .order('created_at', { ascending: false });
+    if (error) { body.replaceChildren(notice('Sign in with an admin account to view this page.', true)); return; }
+
+    const table = el('table', {},
+      el('thead', {}, el('tr', {},
+        el('th', { text: 'Name' }), el('th', { text: 'Phone' }), el('th', { text: 'Status' }), el('th', { text: 'Action' }))),
+      el('tbody', {}, ...data.map(m => el('tr', {},
+        el('td', { text: m.full_name }),
+        el('td', { text: m.phone || '' }),
+        el('td', { text: m.status }),
+        el('td', {},
+          m.status !== 'approved' ? el('button', { class: 'btn small', text: 'Approve', onclick: () => setStatus(m.id, 'approved') }) : '',
+          ' ',
+          m.status !== 'suspended' ? el('button', { class: 'btn secondary small', text: 'Suspend', onclick: () => setStatus(m.id, 'suspended') }) : '')
+      )))
+    );
+    body.replaceChildren(H2('Members'), table, el('h2', { style: 'margin-top:2.5rem', text: 'Recent giving' }), el('div', { id: 'gifts' }));
+    loadGifts();
+  }
+
+  async function loadGifts() {
+    const { data } = await sb.from('donations')
+      .select('donor_name, amount, purpose, status, created_at')
+      .order('created_at', { ascending: false }).limit(50);
+    const holder = document.getElementById('gifts');
+    if (!holder) return;
+    holder.replaceChildren(data && data.length
+      ? el('table', {},
+          el('thead', {}, el('tr', {}, el('th', { text: 'Donor' }), el('th', { text: 'Amount' }), el('th', { text: 'Purpose' }), el('th', { text: 'Status' }), el('th', { text: 'Date' }))),
+          el('tbody', {}, ...data.map(g => el('tr', {},
+            el('td', { text: g.donor_name || '' }), el('td', { text: String(g.amount) }),
+            el('td', { text: g.purpose }), el('td', { text: g.status }),
+            el('td', { text: new Date(g.created_at).toLocaleDateString() })))))
+      : notice('No recorded gifts yet.'));
+  }
+
+  async function setStatus(id, status) {
+    const { error } = await sb.from('profiles').update({ status }).eq('id', id);
+    if (error) body.prepend(notice(error.message, true)); else loadMembers();
+  }
+
+  (async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { body.replaceChildren(notice('Sign in with an admin account to view this page.', true)); return; }
+    loadMembers();
+  })();
+
+  return wrap;
+};
+
+pages.notFound = () => el('section', { class: 'page' }, el('div', { class: 'wrap' },
+  el('h1', { text: 'Page not found' }), el('a', { href: '#/', text: 'Return home' })));
+
+/* ---------- router ---------- */
+const routes = {
+  '': 'home', 'services': 'services', 'devotionals': 'devotionals', 'sunday-school': 'sunday-school',
+  'store': 'store', 'giving': 'giving', 'join': 'join', 'login': 'login', 'admin': 'admin'
+};
+
+function render() {
+  const route = location.hash.replace(/^#\/?/, '').split('?')[0];
+  const key = routes.hasOwnProperty(route) ? routes[route] : 'notFound';
+  app.replaceChildren(pages[key]());
+  setActiveNav(route);
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
